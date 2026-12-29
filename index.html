@@ -5339,10 +5339,8 @@ ${formScript}
           + 'GỬI REQUEST TRÊN HUB\n'
           + '────────────────────\n'
           + 'Tạo ticket: https://hub.vnggames.com/tickets/create\n'
-          + 'Tab "Internal service" → NEXUS INTERNAL → Ticket Management → chọn:\n'
-          + '• Add / Edit Service  → tạo service mới, hoặc đổi tên / mô tả service đã có\n'
-          + '• Add / Edit Form     → thêm / sửa / xóa field trong form của service đã có\n'
-          + '• Add / Edit Workflow → đổi workflow xử lý ticket của service đã có\n\n'
+          + 'Tab "Internal service" → NEXUS INTERNAL → Ticket Management → Add / Edit Service\n'
+          + '(mọi request từ tool này đều tạo ở mục này; đính kèm file trong gói)\n\n'
           + 'LƯU Ý\n'
           + '─────\n'
           + '• JSON dùng để IMPORT, KHÔNG đọc trực tiếp\n'
@@ -7576,9 +7574,6 @@ ${formScript}
   .hub-it{padding:7px 10px;border-radius:8px;color:#334155;display:flex;justify-content:space-between;gap:8px}
   .hub-it.on{background:#FDEBE4;font-weight:700;color:#1e293b}
   .hub-it.dim{color:#94a3b8}
-  .hub-it.use{font-weight:700;color:#1e293b}
-  .hub-it.use::after{content:&quot;xem bảng dưới&quot;;font-size:10.5px;font-weight:700;color:#15803d;background:#DCFCE7;
-    border:1px solid #BBF7D0;border-radius:999px;padding:1px 8px;white-space:nowrap;align-self:center}
   @media (max-width:760px){ .hub-pick{grid-template-columns:1fr} .hub-col{border-right:0;border-bottom:1px solid var(--border)} }
   @media (max-width:760px){ .ns-have{grid-template-columns:1fr} }
 &lt;/style&gt;
@@ -7659,7 +7654,7 @@ ${formScript}
             &lt;div class=&quot;sbody&quot;&gt;
               &lt;p&gt;Bấm &quot;Xuất Template&quot; → tải file &lt;code&gt;.zip&lt;/code&gt; gồm &lt;code&gt;&amp;lt;tên-service&amp;gt;.json&lt;/code&gt; (để PIC import) + &lt;code&gt;&amp;lt;tên-service&amp;gt;.html&lt;/code&gt; (xem lại form) + &lt;code&gt;README.txt&lt;/code&gt;. Có thể gộp nhiều service trong 1 file.&lt;/p&gt;
               &lt;p&gt;&lt;b&gt;Kiểm tra trước khi gửi&lt;/b&gt;&lt;span class=&quot;opt-tag&quot;&gt;Tùy chọn&lt;/span&gt;: có thể dùng &quot;Review JSON&quot; để soát lại, hoặc &quot;Export Excel&quot; để backup toàn bộ field.&lt;/p&gt;
-              &lt;p&gt;Gửi file cho PIC bằng cách &lt;b&gt;tạo ticket trên Hub&lt;/b&gt; — xem &lt;a class=&quot;ns-link&quot; onclick=&quot;nsGo(&#x27;hub-req&#x27;)&quot;&gt;Mục IV&lt;/a&gt; để biết chọn mục nào.&lt;/p&gt;
+              &lt;p&gt;Gửi file cho PIC bằng cách &lt;b&gt;tạo ticket trên Hub&lt;/b&gt; — xem &lt;a class=&quot;ns-link&quot; onclick=&quot;nsGo(&#x27;hub-req&#x27;)&quot;&gt;Mục IV&lt;/a&gt;.&lt;/p&gt;
               &lt;div class=&quot;tip&quot;&gt;📌 &lt;b&gt;Service mới?&lt;/b&gt; Ngoài file &lt;code&gt;.zip&lt;/code&gt;, gửi kèm &lt;b&gt;SLA, Member và Workflow&lt;/b&gt; — xem &lt;a class=&quot;ns-link&quot; onclick=&quot;nsGo()&quot;&gt;Mục III&lt;/a&gt;.&lt;/div&gt;
             &lt;/div&gt;
           &lt;/div&gt;
@@ -7769,10 +7764,10 @@ Service: [Catalog] / [Category] / [Service]
     &lt;/div&gt;
 
     &lt;!-- IV --&gt;
-    &lt;h2 id=&quot;hub-req&quot;&gt;&lt;span class=&quot;num&quot;&gt;IV&lt;/span&gt; Tạo request trên Hub — chọn mục nào?&lt;/h2&gt;
+    &lt;h2 id=&quot;hub-req&quot;&gt;&lt;span class=&quot;num&quot;&gt;IV&lt;/span&gt; Tạo request trên Hub&lt;/h2&gt;
     &lt;p&gt;Sau khi có file xuất từ tool, SO gửi yêu cầu cho PIC bằng cách &lt;b&gt;tạo ticket trên Hub&lt;/b&gt;:&lt;/p&gt;
     &lt;p&gt;&lt;a class=&quot;hub-url&quot; href=&quot;https://hub.vnggames.com/tickets/create&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;https://hub.vnggames.com/tickets/create&lt;/a&gt;&lt;/p&gt;
-    &lt;p&gt;Chọn tab &lt;b&gt;Internal service&lt;/b&gt;, rồi đi theo đường dẫn &lt;b&gt;NEXUS INTERNAL › Ticket Management&lt;/b&gt; và chọn service phù hợp ở cột cuối:&lt;/p&gt;
+    &lt;p&gt;Chọn tab &lt;b&gt;Internal service&lt;/b&gt;, rồi chọn đúng &lt;b&gt;NEXUS INTERNAL › Ticket Management › Add / Edit Service&lt;/b&gt;. &lt;b&gt;Mọi request&lt;/b&gt; từ tool này đều tạo ở mục này:&lt;/p&gt;
     &lt;div class=&quot;hub-mock&quot;&gt;
       &lt;div class=&quot;hub-tabs&quot;&gt;&lt;span&gt;Service&lt;/span&gt;&lt;span class=&quot;on&quot;&gt;Internal service&lt;/span&gt;&lt;/div&gt;
       &lt;div class=&quot;hub-pick&quot;&gt;
@@ -7789,24 +7784,22 @@ Service: [Catalog] / [Category] / [Service]
         &lt;/div&gt;
         &lt;div class=&quot;hub-col&quot;&gt;
           &lt;div class=&quot;hub-colh&quot;&gt;Service&lt;/div&gt;
-          &lt;div class=&quot;hub-it use&quot;&gt;Add / Edit Service&lt;/div&gt;
-          &lt;div class=&quot;hub-it use&quot;&gt;Add / Edit Workflow&lt;/div&gt;
-          &lt;div class=&quot;hub-it use&quot;&gt;Add / Edit Form&lt;/div&gt;
+          &lt;div class=&quot;hub-it on&quot;&gt;Add / Edit Service&lt;/div&gt;
+          &lt;div class=&quot;hub-it dim&quot;&gt;Add / Edit Workflow&lt;/div&gt;
+          &lt;div class=&quot;hub-it dim&quot;&gt;Add / Edit Form&lt;/div&gt;
           &lt;div class=&quot;hub-it dim&quot;&gt;Register / Update Product&lt;/div&gt;
           &lt;div class=&quot;hub-it dim&quot;&gt;Others&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
     &lt;table class=&quot;ns-table&quot;&gt;
-      &lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:34%&quot;&gt;Bạn cần&lt;/th&gt;&lt;th style=&quot;width:24%&quot;&gt;Chọn service&lt;/th&gt;&lt;th&gt;Đính kèm / ghi trong ticket&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:42%&quot;&gt;Request của bạn&lt;/th&gt;&lt;th&gt;Đính kèm / ghi trong ticket&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
       &lt;tbody&gt;
-        &lt;tr&gt;&lt;td&gt;Tạo &lt;b&gt;service mới&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Add / Edit Service&lt;/b&gt;&lt;/td&gt;&lt;td&gt;File &lt;code&gt;.zip&lt;/code&gt; từ tool + SLA, Member, Workflow (mẫu ở Mục 3.3).&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;Đổi &lt;b&gt;tên / mô tả&lt;/b&gt; của service đã có&lt;/td&gt;&lt;td&gt;&lt;b&gt;Add / Edit Service&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Phiếu cập nhật &lt;code&gt;UPD-…&lt;/code&gt; (file HTML) từ tool.&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;Thêm / sửa / xóa &lt;b&gt;field trong form&lt;/b&gt; của service đã có&lt;/td&gt;&lt;td&gt;&lt;b&gt;Add / Edit Form&lt;/b&gt;&lt;/td&gt;&lt;td&gt;File &lt;code&gt;.zip&lt;/code&gt; từ tool.&lt;/td&gt;&lt;/tr&gt;
-        &lt;tr&gt;&lt;td&gt;Đổi &lt;b&gt;workflow&lt;/b&gt; xử lý ticket của service đã có&lt;/td&gt;&lt;td&gt;&lt;b&gt;Add / Edit Workflow&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Mô tả flow mới, hoặc tên service muốn áp dụng tương tự.&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Tạo &lt;b&gt;service mới&lt;/b&gt;&lt;/td&gt;&lt;td&gt;File &lt;code&gt;.zip&lt;/code&gt; từ tool + SLA, Member, Workflow (mẫu ở Mục 3.3).&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Thêm / sửa / xóa &lt;b&gt;field trong form&lt;/b&gt; của service đã có&lt;/td&gt;&lt;td&gt;File &lt;code&gt;.zip&lt;/code&gt; từ tool.&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Đổi &lt;b&gt;tên / mô tả&lt;/b&gt; của service đã có&lt;/td&gt;&lt;td&gt;Phiếu cập nhật &lt;code&gt;UPD-…&lt;/code&gt; (file HTML) từ tool.&lt;/td&gt;&lt;/tr&gt;
       &lt;/tbody&gt;
     &lt;/table&gt;
-    &lt;p style=&quot;font-size:13px;color:var(--muted)&quot;&gt;Hai mục còn lại (&lt;b&gt;Register / Update Product&lt;/b&gt;, &lt;b&gt;Others&lt;/b&gt;) dành cho các yêu cầu khác về Ticket Management.&lt;/p&gt;
 
     &lt;!-- V --&gt;
     &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;V&lt;/span&gt; Field Type&lt;/h2&gt;
