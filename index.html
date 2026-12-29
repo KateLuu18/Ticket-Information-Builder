@@ -784,7 +784,7 @@
        <div class="cs-wrap">
         <div class="cs-banner">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span class="cs-banner-text">Điền thông tin service mới. Tên sẽ xuất hiện trong file export — điền chính xác để PIC dễ truy xuất khi cần.</span>
+          <span class="cs-banner-text">Điền thông tin service mới. Tên sẽ xuất hiện trong file export — điền chính xác để PIC dễ truy xuất khi cần.<br>Ngoài tên và form, service mới cần gửi kèm <b>SLA, Member và Workflow</b> — <a href="#" onclick="ugOpen('new-svc');return false" style="color:#B45309;font-weight:700;text-decoration:underline">xem hướng dẫn</a>.</span>
         </div>
         <div class="cs-row">
           <div class="cs-card">
@@ -5349,6 +5349,18 @@ ${formScript}
             + '   Double-click mở bằng browser để xem bảng "Hiện tại → Sau cập nhật"; gửi PIC cập nhật trên Hub admin.\n'
             + '   Service loại này KHÔNG kèm file .json (vì không thay đổi field/form).\n')
           : '');
+        // Chỉ bổ sung mục nhắc thông tin gửi kèm KHI gói có service mới (chưa có trên Hub)
+        var _newSvcs = entries.filter(function (e) { return e.isCustom && !e.infoOnly; });
+        if (_newSvcs.length) {
+          _readmeOut += '\nSERVICE MỚI — THÔNG TIN GỬI KÈM\n'
+            + '───────────────────────────────\n'
+            + 'Gói có service mới (chưa có trên Hub): ' + _newSvcs.map(function (e) { return e.service; }).join(', ') + '\n'
+            + 'Ngoài file trong gói, SO gửi kèm cho PIC services:\n'
+            + '1. SLA       → Response: mặc định 8 tiếng · Resolution: SO tự điền\n'
+            + '2. Member    → những người có thể nhận ticket và thực hiện tác vụ\n'
+            + '3. Workflow  → mô tả flow ticket từ lúc request đến khi resolve,\n'
+            + '               hoặc ghi "áp dụng tương tự service <tên service hiện có>"\n';
+        }
         zip.file('README.txt', _readmeOut);
 
         zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } })
@@ -7518,6 +7530,26 @@ ${formScript}
   #confluence-mindmap-wrapper .example-purple{background:#faf5ff;border:1px solid #f3e8ff;color:#7c3aed}
   #confluence-mindmap-wrapper .example-amber{background:#fffbeb;border:1px solid #fef3c7;color:#d97706}
   #confluence-mindmap-wrapper .example-rose{background:#fff1f2;border:1px solid #ffe4e6;color:#e11d48}
+  /* Request service mới — thông tin gửi kèm */
+  .ns-have{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .ns-box{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#FAFBFE;font-size:13.5px;color:#3a4254}
+  .ns-box .nt{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--nexus-dark);margin-bottom:4px}
+  .ns-box.need{border-color:#FED7AA;background:#FFFBEB}
+  .ns-box.need .nt{color:#b45309}
+  .ns-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+  .ns-table th,.ns-table td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+  .ns-table th{background:var(--nexus-light);color:var(--nexus-dark);font-weight:700}
+  .ns-table td ul{margin:4px 0 0;padding-left:18px}
+  .ns-table td li{margin:5px 0}
+  .ns-ex{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+  .ns-tpl{position:relative;border:1px solid var(--border);border-radius:12px;background:#F8FAFD;margin:12px 0}
+  .ns-tpl pre{margin:0;padding:14px 16px;font-family:ui-monospace,&quot;Fira Code&quot;,monospace;font-size:12.5px;line-height:1.65;
+    white-space:pre-wrap;color:#1e293b}
+  .ns-copy{position:absolute;top:10px;right:10px;border:1px solid #BFDBFE;background:#fff;color:var(--nexus);
+    font-family:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:5px 12px;cursor:pointer}
+  .ns-copy:hover{background:var(--nexus-light)}
+  .ns-link{color:var(--nexus);font-weight:700;text-decoration:underline;cursor:pointer}
+  @media (max-width:760px){ .ns-have{grid-template-columns:1fr} }
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -7572,7 +7604,7 @@ ${formScript}
             &lt;div class=&quot;sn&quot;&gt;3&lt;/div&gt;
             &lt;div class=&quot;stitle&quot;&gt;Thiết kế form (thêm field)&lt;/div&gt;
             &lt;div class=&quot;sbody&quot;&gt;
-              &lt;p&gt;Bấm &quot;+ Add field&quot;, chọn loại field (xem Mục III), rồi cấu hình lần lượt qua 4 tab &lt;b&gt;theo thứ tự&lt;/b&gt;:&lt;/p&gt;
+              &lt;p&gt;Bấm &quot;+ Add field&quot;, chọn loại field (xem Mục IV), rồi cấu hình lần lượt qua 4 tab &lt;b&gt;theo thứ tự&lt;/b&gt;:&lt;/p&gt;
               &lt;ol class=&quot;tab-ol&quot;&gt;
                 &lt;li&gt;&lt;b&gt;Basics&lt;/b&gt; — Label (tên câu hỏi, bắt buộc), mô tả/gợi ý nhập, giá trị mặc định.&lt;/li&gt;
                 &lt;li&gt;&lt;b&gt;Configure&lt;/b&gt; — danh sách options, chế độ upload, loại file cho phép (chỉ field lựa chọn / upload).&lt;/li&gt;
@@ -7597,6 +7629,7 @@ ${formScript}
               &lt;p&gt;Bấm &quot;Xuất Template&quot; → tải file &lt;code&gt;.zip&lt;/code&gt; gồm &lt;code&gt;&amp;lt;tên-service&amp;gt;.json&lt;/code&gt; (để PIC import) + &lt;code&gt;&amp;lt;tên-service&amp;gt;.html&lt;/code&gt; (xem lại form) + &lt;code&gt;README.txt&lt;/code&gt;. Có thể gộp nhiều service trong 1 file.&lt;/p&gt;
               &lt;p&gt;&lt;b&gt;Kiểm tra trước khi gửi&lt;/b&gt;&lt;span class=&quot;opt-tag&quot;&gt;Tùy chọn&lt;/span&gt;: có thể dùng &quot;Review JSON&quot; để soát lại, hoặc &quot;Export Excel&quot; để backup toàn bộ field.&lt;/p&gt;
               &lt;p&gt;Gửi file qua email cho PIC.&lt;/p&gt;
+              &lt;div class=&quot;tip&quot;&gt;📌 &lt;b&gt;Service mới?&lt;/b&gt; Ngoài file &lt;code&gt;.zip&lt;/code&gt;, gửi kèm &lt;b&gt;SLA, Member và Workflow&lt;/b&gt; — xem &lt;a class=&quot;ns-link&quot; onclick=&quot;nsGo()&quot;&gt;Mục III&lt;/a&gt;.&lt;/div&gt;
             &lt;/div&gt;
           &lt;/div&gt;
         &lt;/div&gt;
@@ -7639,11 +7672,57 @@ ${formScript}
 
 
     &lt;!-- III --&gt;
-    &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;III&lt;/span&gt; Field Type&lt;/h2&gt;
-    &lt;h3&gt;3.1 Khái niệm&lt;/h3&gt;
+    &lt;h2 id=&quot;new-svc&quot;&gt;&lt;span class=&quot;num&quot;&gt;III&lt;/span&gt; Request service mới — cần gửi kèm thông tin gì?&lt;/h2&gt;
+    &lt;p&gt;Với &lt;b&gt;service mới&lt;/b&gt; (chưa có trên Hub), file &lt;code&gt;.zip&lt;/code&gt; xuất từ tool mới chỉ chứa &lt;b&gt;tên service&lt;/b&gt; và &lt;b&gt;form&lt;/b&gt;. Để PIC tạo được service, SO gửi kèm thêm &lt;b&gt;3 thông tin vận hành&lt;/b&gt;: SLA, Member và Workflow.&lt;/p&gt;
+    &lt;div class=&quot;ns-have&quot;&gt;
+      &lt;div class=&quot;ns-box&quot;&gt;&lt;div class=&quot;nt&quot;&gt;✅ Đã có từ tool&lt;/div&gt;Tên service (Catalog / Category / Service) + mô tả, và form thu thập thông tin.&lt;/div&gt;
+      &lt;div class=&quot;ns-box need&quot;&gt;&lt;div class=&quot;nt&quot;&gt;✍️ SO bổ sung khi gửi&lt;/div&gt;SLA · Member của service · Workflow xử lý ticket.&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;table class=&quot;ns-table&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:24%&quot;&gt;Thông tin&lt;/th&gt;&lt;th&gt;SO cần cung cấp&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;b&gt;1. SLA&lt;/b&gt;&lt;/td&gt;&lt;td&gt;
+          &lt;ul&gt;
+            &lt;li&gt;&lt;b&gt;Response&lt;/b&gt; — mặc định &lt;b&gt;8 tiếng&lt;/b&gt;, SO không cần điền.&lt;/li&gt;
+            &lt;li&gt;&lt;b&gt;Resolution&lt;/b&gt; — SO &lt;b&gt;tự điền&lt;/b&gt; thời gian xử lý xong ticket.&lt;span class=&quot;ns-ex&quot;&gt;VD: 3 ngày làm việc.&lt;/span&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;b&gt;2. Member của service&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Danh sách những người &lt;b&gt;có thể nhận ticket và thực hiện tác vụ&lt;/b&gt; của service.&lt;span class=&quot;ns-ex&quot;&gt;VD: họ tên + email của từng người.&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;b&gt;3. Workflow&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Flow chạy ticket, từ lúc &lt;b&gt;request&lt;/b&gt; đến khi &lt;b&gt;resolve&lt;/b&gt;. Chọn 1 trong 2 cách:
+          &lt;ul&gt;
+            &lt;li&gt;&lt;b&gt;Mô tả flow&lt;/b&gt; — các bước ticket đi qua và ai xử lý ở mỗi bước.&lt;span class=&quot;ns-ex&quot;&gt;VD: GS tạo request → Member tiếp nhận → xử lý → phản hồi kết quả → Resolve.&lt;/span&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;b&gt;Áp dụng tương tự service hiện có&lt;/b&gt; — ghi rõ &lt;b&gt;tên service&lt;/b&gt; muốn dùng chung flow.&lt;span class=&quot;ns-ex&quot;&gt;VD: “Áp dụng tương tự service [tên service]”.&lt;/span&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;h3&gt;Mẫu thông tin gửi kèm&lt;/h3&gt;
+    &lt;p&gt;Sao chép mẫu dưới đây, điền rồi dán vào email gửi PIC cùng file &lt;code&gt;.zip&lt;/code&gt;.&lt;/p&gt;
+    &lt;div class=&quot;ns-tpl&quot;&gt;
+      &lt;button class=&quot;ns-copy&quot; onclick=&quot;nsCopy(this)&quot;&gt;Sao chép&lt;/button&gt;
+      &lt;pre id=&quot;nsTpl&quot;&gt;REQUEST SERVICE MỚI
+Service: [Catalog] / [Category] / [Service]
+
+1. SLA
+   - Response: 8 tiếng (mặc định)
+   - Resolution: ...
+
+2. Member của service (nhận ticket và thực hiện tác vụ)
+   - [Họ tên] — [email]
+   - [Họ tên] — [email]
+
+3. Workflow (chọn 1 trong 2)
+   a) Mô tả flow từ lúc request đến khi resolve:
+      ...
+   b) Áp dụng tương tự service: [tên service hiện có]&lt;/pre&gt;
+    &lt;/div&gt;
+
+    &lt;!-- IV --&gt;
+    &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;IV&lt;/span&gt; Field Type&lt;/h2&gt;
+    &lt;h3&gt;4.1 Khái niệm&lt;/h3&gt;
     &lt;p&gt;Mỗi thông tin cần thu thập là một &lt;b&gt;field&lt;/b&gt;. SO chọn đúng &lt;b&gt;type&lt;/b&gt; (kiểu dữ liệu) — type quyết định cách nhập liệu, cách validate, và độ chuẩn của dữ liệu nhận về.&lt;/p&gt;
 
-    &lt;h3&gt;3.2 Danh sách Field Type — 16 loại, 5 nhóm&lt;/h3&gt;
+    &lt;h3&gt;4.2 Danh sách Field Type — 16 loại, 5 nhóm&lt;/h3&gt;
 
     &lt;div id=&quot;confluence-mindmap-wrapper&quot;&gt;
       &lt;div class=&quot;canvas-viewport&quot;&gt;
@@ -7685,7 +7764,7 @@ ${formScript}
       &lt;/div&gt;
     &lt;/div&gt;
 
-    &lt;h3&gt;3.3 Lưu ý khi chọn Type&lt;/h3&gt;
+    &lt;h3&gt;4.3 Lưu ý khi chọn Type&lt;/h3&gt;
     &lt;p&gt;Chọn type đúng giúp dữ liệu chuẩn và dễ tự động hóa. Chọn sai dễ gây dữ liệu lộn xộn, phải hỏi lại, requester khó điền, khó parse.&lt;/p&gt;
 
         &lt;details&gt;
@@ -7760,8 +7839,8 @@ ${formScript}
       &lt;/div&gt;
     &lt;/details&gt;
 
-    &lt;!-- IV --&gt;
-    &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;IV&lt;/span&gt; Contact&lt;/h2&gt;
+    &lt;!-- V --&gt;
+    &lt;h2&gt;&lt;span class=&quot;num&quot;&gt;V&lt;/span&gt; Contact&lt;/h2&gt;
     &lt;p&gt;&lt;b&gt;HuongLM&lt;/b&gt;: liên hệ khi cần hỗ trợ về công cụ hoặc làm rõ thông tin liên quan.&lt;/p&gt;
 
     &lt;hr&gt;
@@ -7770,6 +7849,18 @@ ${formScript}
 &lt;/div&gt;
 
 &lt;script&gt;
+  function nsGo(){ var t=document.getElementById(&#x27;new-svc&#x27;); if(t) t.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;start&#x27;}); }
+  function nsCopy(btn){
+    var t=document.getElementById(&#x27;nsTpl&#x27;).textContent;
+    function done(){ btn.textContent=&#x27;Đã sao chép ✓&#x27;; setTimeout(function(){ btn.textContent=&#x27;Sao chép&#x27;; },1800); }
+    function fb(){
+      var ta=document.createElement(&#x27;textarea&#x27;); ta.value=t; ta.style.position=&#x27;fixed&#x27;; ta.style.opacity=&#x27;0&#x27;;
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand(&#x27;copy&#x27;); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard &amp;&amp; navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,fb); else fb();
+  }
   function toggleAcc(btn){ btn.parentElement.classList.toggle(&#x27;open&#x27;); }
 
   var FTAW = (function(){
@@ -7978,7 +8069,13 @@ ${formScript}
   </div>
 </div>
 <script>
-  function ugOpen(){document.getElementById('ugOverlay').classList.add('open');document.body.style.overflow='hidden';}
+  function ugOpen(anchor){
+    document.getElementById('ugOverlay').classList.add('open');document.body.style.overflow='hidden';
+    // Mở thẳng tới 1 mục trong guide (VD: ugOpen('new-svc'))
+    if (typeof anchor === 'string') setTimeout(function(){
+      try { var d=document.getElementById('ugFrame').contentDocument, t=d&&d.getElementById(anchor); if(t) t.scrollIntoView({block:'start'}); } catch(e){}
+    }, 60);
+  }
   function ugClose(){document.getElementById('ugOverlay').classList.remove('open');document.body.style.overflow='';}
   function ugBg(e){ if(e.target===document.getElementById('ugOverlay')) ugClose(); }
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') ugClose(); });
