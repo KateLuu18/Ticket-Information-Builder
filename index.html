@@ -7549,6 +7549,13 @@ ${formScript}
     font-family:inherit;font-size:12px;font-weight:700;border-radius:8px;padding:5px 12px;cursor:pointer}
   .ns-copy:hover{background:var(--nexus-light)}
   .ns-link{color:var(--nexus);font-weight:700;text-decoration:underline;cursor:pointer}
+  .ns-paths{display:flex;flex-direction:column;gap:7px;margin:8px 0 4px}
+  .ns-path{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:13px}
+  .ns-path span{padding:3px 10px;border-radius:7px;font-weight:700;border:1px solid}
+  .ns-path .p-cat{background:#EFF6FF;color:#2563eb;border-color:#DBEAFE}
+  .ns-path .p-grp{background:#FAF5FF;color:#7c3aed;border-color:#F3E8FF}
+  .ns-path .p-svc{background:#ECFDF5;color:#059669;border-color:#D1FAE5}
+  .ns-path i{font-style:normal;color:#94a3b8;font-weight:700}
   @media (max-width:760px){ .ns-have{grid-template-columns:1fr} }
 &lt;/style&gt;
 &lt;/head&gt;
@@ -7596,7 +7603,7 @@ ${formScript}
             &lt;div class=&quot;sbody&quot;&gt;
               &lt;div class=&quot;opt-row&quot;&gt;
                 &lt;div class=&quot;opt&quot;&gt;&lt;div class=&quot;ot&quot;&gt;Service đã có trên Hub&lt;/div&gt;&lt;div class=&quot;od&quot;&gt;Chọn theo Catalog → Category → Service (có sẵn), rồi bấm &quot;Dựng form&quot;.&lt;/div&gt;&lt;/div&gt;
-                &lt;div class=&quot;opt&quot;&gt;&lt;div class=&quot;ot&quot;&gt;Service mới chưa có&lt;/div&gt;&lt;div class=&quot;od&quot;&gt;Tự nhập Catalog / Category / Service + mô tả ngắn (≤100 từ).&lt;/div&gt;&lt;/div&gt;
+                &lt;div class=&quot;opt&quot;&gt;&lt;div class=&quot;ot&quot;&gt;Service mới chưa có&lt;/div&gt;&lt;div class=&quot;od&quot;&gt;Tự nhập Catalog / Category / Service + mô tả ngắn (≤100 từ). &lt;a class=&quot;ns-link&quot; onclick=&quot;nsGo()&quot;&gt;Xem giải thích &amp;amp; ví dụ ở Mục III&lt;/a&gt;.&lt;/div&gt;&lt;/div&gt;
               &lt;/div&gt;
             &lt;/div&gt;
           &lt;/div&gt;
@@ -7678,6 +7685,26 @@ ${formScript}
       &lt;div class=&quot;ns-box&quot;&gt;&lt;div class=&quot;nt&quot;&gt;✅ Đã có từ tool&lt;/div&gt;Tên service (Catalog / Category / Service) + mô tả, và form thu thập thông tin.&lt;/div&gt;
       &lt;div class=&quot;ns-box need&quot;&gt;&lt;div class=&quot;nt&quot;&gt;✍️ SO bổ sung khi gửi&lt;/div&gt;SLA · Member của service · Workflow xử lý ticket.&lt;/div&gt;
     &lt;/div&gt;
+    &lt;h3&gt;3.1 Tên service — Catalog, Category, Service là gì?&lt;/h3&gt;
+    &lt;p&gt;Mỗi service trên Hub được gọi tên theo &lt;b&gt;3 cấp&lt;/b&gt;, đi từ rộng đến cụ thể. Với service mới, SO tự nhập cả 3 cấp này trong tool.&lt;/p&gt;
+    &lt;table class=&quot;ns-table&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:16%&quot;&gt;Cấp&lt;/th&gt;&lt;th style=&quot;width:38%&quot;&gt;Là gì&lt;/th&gt;&lt;th&gt;Ví dụ (đang có trên Hub)&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;b&gt;Catalog&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Tên &lt;b&gt;Team Service&lt;/b&gt; cung cấp dịch vụ.&lt;/td&gt;&lt;td&gt;PASSPORT, PAYMENT, STORE, DATA, LEVEL UP&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;b&gt;Category&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Nhóm loại dịch vụ&lt;/b&gt; bên trong một Catalog.&lt;/td&gt;&lt;td&gt;Integration (Tích hợp), Operational Support (Hỗ trợ vận hành), Other Services (Dịch vụ khác)&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;b&gt;Service&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Tên cụ thể của request&lt;/b&gt; — thứ GS chọn khi tạo ticket.&lt;/td&gt;&lt;td&gt;Create App, Config the items on Webshop, Create Code redeem Campaign&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+    &lt;p style=&quot;margin-bottom:2px&quot;&gt;&lt;b&gt;Ghép lại thành tên đầy đủ&lt;/b&gt; — ví dụ vài service đang có:&lt;/p&gt;
+    &lt;div class=&quot;ns-paths&quot;&gt;
+      &lt;div class=&quot;ns-path&quot;&gt;&lt;span class=&quot;p-cat&quot;&gt;STORE&lt;/span&gt;&lt;i&gt;›&lt;/i&gt;&lt;span class=&quot;p-grp&quot;&gt;CREATE APP&lt;/span&gt;&lt;i&gt;›&lt;/i&gt;&lt;span class=&quot;p-svc&quot;&gt;Create App&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ns-path&quot;&gt;&lt;span class=&quot;p-cat&quot;&gt;PAYMENT&lt;/span&gt;&lt;i&gt;›&lt;/i&gt;&lt;span class=&quot;p-grp&quot;&gt;Hỗ trợ vận hành&lt;/span&gt;&lt;i&gt;›&lt;/i&gt;&lt;span class=&quot;p-svc&quot;&gt;Config the items on Webshop&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ns-path&quot;&gt;&lt;span class=&quot;p-cat&quot;&gt;PASSPORT&lt;/span&gt;&lt;i&gt;›&lt;/i&gt;&lt;span class=&quot;p-grp&quot;&gt;Tích hợp&lt;/span&gt;&lt;i&gt;›&lt;/i&gt;&lt;span class=&quot;p-svc&quot;&gt;New integration of login/registration service&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;ns-path&quot;&gt;&lt;span class=&quot;p-cat&quot;&gt;LEVEL UP&lt;/span&gt;&lt;i&gt;›&lt;/i&gt;&lt;span class=&quot;p-grp&quot;&gt;Operational Support&lt;/span&gt;&lt;i&gt;›&lt;/i&gt;&lt;span class=&quot;p-svc&quot;&gt;Create Code redeem Campaign&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;tip&quot;&gt;💡 &lt;b&gt;Gợi ý:&lt;/b&gt; khi gõ, tool sẽ gợi ý Catalog / Category đã có — nếu team bạn đã có sẵn thì &lt;b&gt;chọn lại đúng tên đó&lt;/b&gt;, chỉ đặt tên mới khi chưa có.&lt;/div&gt;
+
+    &lt;h3&gt;3.2 Thông tin vận hành gửi kèm — SLA, Member, Workflow&lt;/h3&gt;
     &lt;table class=&quot;ns-table&quot;&gt;
       &lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;width:24%&quot;&gt;Thông tin&lt;/th&gt;&lt;th&gt;SO cần cung cấp&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
       &lt;tbody&gt;
@@ -7696,7 +7723,7 @@ ${formScript}
         &lt;/td&gt;&lt;/tr&gt;
       &lt;/tbody&gt;
     &lt;/table&gt;
-    &lt;h3&gt;Mẫu thông tin gửi kèm&lt;/h3&gt;
+    &lt;h3&gt;3.3 Mẫu thông tin gửi kèm&lt;/h3&gt;
     &lt;p&gt;Sao chép mẫu dưới đây, điền rồi dán vào email gửi PIC cùng file &lt;code&gt;.zip&lt;/code&gt;.&lt;/p&gt;
     &lt;div class=&quot;ns-tpl&quot;&gt;
       &lt;button class=&quot;ns-copy&quot; onclick=&quot;nsCopy(this)&quot;&gt;Sao chép&lt;/button&gt;
